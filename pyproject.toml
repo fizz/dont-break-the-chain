@@ -1,0 +1,27 @@
+[project]
+name = "dont-break-the-chain"
+version = "1.0.0"
+description = "Your boto3 tool picks its AWS profile and Region like the AWS CLI."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Fayez Damra (Fizz Orange)" }]
+requires-python = ">=3.10"
+dependencies = ["boto3[crt]>=1.41"]  # aws login needs both
+keywords = ["aws", "boto3", "botocore", "awscli", "credentials", "profile", "region"]
+
+[project.urls]
+Repository = "https://github.com/fizz/dont-break-the-chain"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

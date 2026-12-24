@@ -18,6 +18,7 @@ import pytest
 from awscrt.crypto import EC, ECExportFormat, ECType
 
 TOOL = Path(__file__).with_name("tool.py")
+PLAIN_TOOL = Path(__file__).with_name("plain_tool.py")
 CONFIG = """
 [default]
 region = eu-west-1
@@ -168,6 +169,9 @@ class Aws:
 
     def by_tool(self, flags=(), typed=None, **env):
         return self.run([sys.executable, TOOL, *flags], env, typed)
+
+    def by_plain_boto3(self, flags=(), **env):
+        return self.run([sys.executable, PLAIN_TOOL, *flags], env)
 
     def by_child(self, flags=(), **env):
         return self.run([sys.executable, TOOL, *flags, "--child", *self.identity()], env)

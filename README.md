@@ -50,6 +50,8 @@ to work somewhere else. Both of them are doing what they were built to do. AWS
 
 The tests sign a request in 128 combinations of options and variables. Ordinary boto3 code used a different key or
 Region from `aws` in 39 of them. With this module it was none.
+[Run them yourself](https://github.com/fizz/dont-break-the-chain/blob/main/tests/test_same_as_the_cli.py): both counts
+are tests.
 
 Ben Kehoe wants a `--profile` option on every Python command-line tool, and says why in
 [boto3 Sessions, and Why You Should Use Them](https://ben11kehoe.medium.com/boto3-sessions-and-why-you-should-use-them-9b094eb5ca8e).

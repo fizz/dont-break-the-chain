@@ -47,6 +47,10 @@ def test_tool_signs_with_the_same_key_and_region_as_the_cli(aws):
     assert differences(aws.by_tool, aws.by_cli) == []
 
 
+def test_ordinary_boto3_differs_from_the_cli_in_39_setups(aws):
+    assert len(differences(aws.by_plain_boto3, aws.by_cli)) == 39
+
+
 def test_child_command_signs_with_the_same_key_and_region_as_the_tool(aws):
     assert differences(aws.by_child, aws.by_cli) == []
 
